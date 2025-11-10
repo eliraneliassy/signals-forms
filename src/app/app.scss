@@ -1,0 +1,37 @@
+.example-spacer {
+  flex: 1 1 auto;
+}
+
+mat-toolbar{
+  display: flex;
+  justify-content: space-between;
+
+  .list{
+    ul{
+      list-style: none;
+      display: flex;
+      gap: 10px;
+    }
+  }
+}
+
+:host {
+  position: relative;
+}
+
+:host::before {
+  content: '';
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  background-image: url('/tlv-header-logo.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.2;
+  z-index: -1;
+  pointer-events: none;
+}
