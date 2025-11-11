@@ -31,21 +31,13 @@ import {JsonPipe} from '@angular/common';
     MatCheckbox,
     MatInput,
     MatButton,
-
     MatCardFooter,
-
-
 
   ],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
 export class Login {
-  hidePassword = signal<boolean>(true);
-
-  togglePassword() {
-    this.hidePassword.update(prev => !prev);
-  }
 
 
 }
