@@ -1,0 +1,54 @@
+<div class="review-container">
+  <mat-card class="review-card">
+    <mat-card-header>
+      <mat-card-title>Share Your Experience</mat-card-title>
+      <mat-card-subtitle>Tell the community about your latest dining adventure.</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form class="review-form" (submit)="submitReview($event)">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Restaurant name</mat-label>
+          <input
+            matInput
+            type="text"
+            placeholder="e.g. Yaska"
+            >
+        </mat-form-field>
+
+        <div class="review-rating">
+          <span class="rating-label">Overall rating</span>
+          <app-stars-rating class="rating-stars" [field]="resForm.rating"></app-stars-rating>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Highlights</mat-label>
+          <input
+            matInput
+            type="text"
+            placeholder="Signature dishes, standout service, atmosphere..."
+            >
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Share your thoughts</mat-label>
+          <textarea
+            matInput
+            rows="4"
+            placeholder="Describe the flavors, service, and overall vibe."
+            ></textarea>
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button mat-raised-button color="primary" type="submit">
+            Submit review
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+
+    <mat-card-footer>
+      Thoughtful reviews help food lovers discover their next favorite spot.
+    </mat-card-footer>
+  </mat-card>
+</div>

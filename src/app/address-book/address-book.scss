@@ -1,0 +1,132 @@
+.address-book-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 48px 24px;
+  
+}
+
+.address-book-card {
+  margin-top: 60px;
+  width: 100%;
+  max-width: 720px;
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(18px);
+  --mdc-elevated-card-container-color: rgba(255, 255, 255, 0.6);
+  --mat-card-elevated-container-color: rgba(255, 255, 255, 0.4);
+
+  mat-card-header {
+    padding: 36px 36px 24px;
+    text-align: center;
+
+    mat-card-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 12px;
+    }
+
+    mat-card-subtitle {
+      font-size: 16px;
+      color: #4b5563;
+      line-height: 1.5;
+    }
+  }
+
+  mat-card-content {
+    padding: 0 36px 36px;
+  }
+}
+
+.address-book-form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+  }
+
+  p {
+    margin: 0;
+    color: #4b5563;
+    font-size: 14px;
+  }
+}
+
+.contacts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-actions {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+
+  button {
+    min-width: 180px;
+    height: 48px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 760px) {
+  .address-book-container {
+    padding: 32px 16px;
+  }
+
+  .address-book-card {
+    margin-top: 36px;
+
+    mat-card-header {
+      padding: 28px 24px 18px;
+
+      mat-card-title {
+        font-size: 28px;
+      }
+
+      mat-card-subtitle {
+        font-size: 14px;
+      }
+    }
+
+    mat-card-content {
+      padding: 0 24px 24px;
+    }
+  }
+
+  .form-actions {
+    justify-content: center;
+
+    button {
+      width: 100%;
+    }
+  }
+}
+
