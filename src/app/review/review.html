@@ -18,7 +18,7 @@
 
         <div class="review-rating">
           <span class="rating-label">Overall rating</span>
-          <app-stars-rating class="rating-stars" ></app-stars-rating>
+          <app-stars-rating class="rating-stars" [field]="resForm.rating"></app-stars-rating>
         </div>
 
         <mat-form-field appearance="outline" class="full-width">
@@ -48,7 +48,7 @@
     </mat-card-content>
 
     <mat-card-footer>
-      Thoughtful reviews help food lovers discover their next favorite spot.
+      {{resForm().value() | json}}
     </mat-card-footer>
   </mat-card>
 </div>

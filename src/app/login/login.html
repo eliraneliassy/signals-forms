@@ -13,9 +13,14 @@
                  type="email"
                  placeholder="Enter your email"
                  autocomplete="email"
-                 >
+                 [field]="loginForm.email"
+          >
 
-        
+          @for (err of loginForm.email().errorSummary(); track err) {
+            <mat-error>{{err.message}}</mat-error>
+          }
+
+
           <mat-icon matSuffix>email</mat-icon>
 
         </mat-form-field>
@@ -25,14 +30,24 @@
           <input matInput
                  placeholder="Enter your password"
                  autocomplete="current-password"
-                 
+                 [field]="loginForm.password"
+
           >
         </mat-form-field>
 
-        
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Confirm Password</mat-label>
+          <input matInput
+                 placeholder="Enter your password"
+                 autocomplete="current-password"
+                 [field]="loginForm.confirmPassword"
+
+          >
+        </mat-form-field>
+
 
         <div class="form-options">
-          <mat-checkbox >Remember me</mat-checkbox>
+          <mat-checkbox [field]="loginForm.rememberMe">Remember me</mat-checkbox>
           <a mat-button color="primary" class="forgot-password">Forgot password?</a>
         </div>
 
@@ -53,7 +68,9 @@
     </mat-card-content>
 
     <mat-card-footer>
-      
+        {{loginForm().value() | json}}
+
+      {{loginForm.password().valid()}}
     </mat-card-footer>
   </mat-card>
 </div>

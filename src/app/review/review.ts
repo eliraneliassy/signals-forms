@@ -4,6 +4,7 @@ import {MatFormField, MatInput, MatLabel} from '@angular/material/input';
 import {MatButton} from '@angular/material/button';
 import {Field, form} from '@angular/forms/signals';
 import {StarsRating} from '../stars-rating/stars-rating';
+import {JsonPipe} from '@angular/common';
 
 
 @Component({
@@ -20,7 +21,8 @@ import {StarsRating} from '../stars-rating/stars-rating';
     MatInput,
     MatButton,
     StarsRating,
-    Field
+    Field,
+    JsonPipe
   ],
   templateUrl: './review.html',
   styleUrl: './review.scss',
@@ -38,7 +40,7 @@ export class Review {
 
   submitReview(event: Event) {
     event.preventDefault();
-    
+
   }
 
 }

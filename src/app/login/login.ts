@@ -32,12 +32,31 @@ import {JsonPipe} from '@angular/common';
     MatInput,
     MatButton,
     MatCardFooter,
+    Field,
+    JsonPipe,
+    MatError,
 
   ],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
 export class Login {
+
+  loginModel = signal({
+    email: '',
+    password: '',
+    confirmPassword: '',
+    rememberMe: false
+  });
+
+  loginForm = form(this.loginModel, (form) => {
+    required(form.email, {message: 'Email is required'});
+    email(form.email, {message: 'Email should be valid'});
+    validate(form.email, ({value}) => !value().endsWith('@e-square.io') ?
+      customError({message: 'Only e-square allowed'}) : null );
+    validate(form.password, ({value, valueOf}) => value() !== valueOf(form.confirmPassword) ?
+    customError({message: 'Password must match'}): null)
+  });
 
 
 }

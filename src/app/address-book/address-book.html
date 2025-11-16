@@ -14,6 +14,7 @@
           </header>
           <app-contact-entry
             class="contact-entry"
+            [field]="addressBookForm.me"
             >
           </app-contact-entry>
         </section>
@@ -27,7 +28,7 @@
           </header>
 
           <div class="contacts-list">
-            @for (c of []; track $index) {
+            @for (c of addressBookForm.friends; track $index) {
               <app-contact-entry
                 class="contact-entry"
                 [field]="c">
